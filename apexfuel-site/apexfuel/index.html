@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX FUEL — Premium Protein</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Snipcart -->
+<link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.css"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #080808;
+    --white: #ffffff;
+    --lime: #C8FF00;
+    --grey: #111111;
+    --muted: #888888;
+    --border: #1e1e1e;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(8,8,8,0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.08em; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--lime); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-cta { background: var(--lime); color: var(--black); padding: 10px 22px; border-radius: 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: opacity 0.2s; }
+  .nav-cta:hover { opacity: 0.85; }
+  .cart-btn { background: transparent; border: 1px solid var(--border); color: var(--white); padding: 10px 18px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: border-color 0.2s; }
+  .cart-btn:hover { border-color: var(--lime); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 120px 48px 80px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(200,255,0,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-left { position: relative; z-index: 2; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,255,0,0.08); border: 1px solid rgba(200,255,0,0.2); color: var(--lime); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 28px; }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--lime); border-radius: 50%; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(72px, 9vw, 130px); line-height: 0.92; letter-spacing: 0.02em; margin-bottom: 28px; }
+  .hero-title .lime { color: var(--lime); }
+  .hero-subtitle { font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 440px; margin-bottom: 40px; font-weight: 300; }
+  .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .btn-primary { background: var(--lime); color: var(--black); padding: 16px 36px; border-radius: 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: transform 0.2s, opacity 0.2s; display: inline-block; }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-ghost { color: var(--white); font-size: 14px; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; opacity: 0.7; transition: opacity 0.2s; }
+  .btn-ghost:hover { opacity: 1; }
+  .btn-ghost::after { content: '→'; transition: transform 0.2s; }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+  .hero-stats { display: flex; gap: 40px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--white); line-height: 1; margin-bottom: 4px; }
+  .stat-num span { color: var(--lime); }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* HERO PRODUCT VISUAL */
+  .hero-right { display: flex; align-items: center; justify-content: center; position: relative; }
+  .product-visual { width: 340px; height: 480px; background: linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%); border: 1px solid #222; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.6); }
+  .product-visual::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--lime), transparent); }
+  .product-glow { position: absolute; width: 200px; height: 200px; background: radial-gradient(circle, rgba(200,255,0,0.15), transparent 70%); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .product-label-top { font-size: 10px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-bottom: 16px; position: relative; z-index: 2; }
+  .product-name-big { font-family: 'Bebas Neue', sans-serif; font-size: 64px; color: var(--white); letter-spacing: 0.04em; text-align: center; line-height: 1; position: relative; z-index: 2; }
+  .product-name-big span { display: block; color: var(--lime); font-size: 36px; }
+  .product-macro-ring { width: 120px; height: 120px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 24px 0; position: relative; z-index: 2; background: rgba(200,255,0,0.04); border: 3px solid rgba(200,255,0,0.2); }
+  .macro-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--lime); line-height: 1; }
+  .macro-label { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .product-flavour-tag { background: rgba(200,255,0,0.1); border: 1px solid rgba(200,255,0,0.2); color: var(--lime); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 16px; border-radius: 100px; position: relative; z-index: 2; }
+  .floating-badge { position: absolute; top: 24px; right: -16px; background: var(--lime); color: var(--black); font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 14px; border-radius: 6px; box-shadow: 0 8px 20px rgba(200,255,0,0.3); z-index: 3; }
+
+  /* MARQUEE */
+  .marquee-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 18px 0; overflow: hidden; white-space: nowrap; }
+  .marquee-track { display: inline-flex; animation: marquee 18s linear infinite; }
+  .marquee-item { display: inline-flex; align-items: center; gap: 16px; padding: 0 40px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .marquee-dot { width: 4px; height: 4px; background: var(--lime); border-radius: 50%; flex-shrink: 0; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* PRODUCTS */
+  .section { padding: 100px 48px; }
+  .section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lime); margin-bottom: 16px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: 0.03em; margin-bottom: 56px; }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .product-card { background: var(--grey); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: transform 0.3s, border-color 0.3s; cursor: pointer; }
+  .product-card:hover { transform: translateY(-6px); border-color: rgba(200,255,0,0.3); }
+  .product-card-img { height: 240px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .product-card-img.c0 { background: linear-gradient(135deg, #0d0d0d, #1a1a1a); }
+  .product-card-img.c1 { background: linear-gradient(135deg, #111820, #0d1117); }
+  .product-card-img.c2 { background: linear-gradient(135deg, #181818, #101010); }
+  .card-product-name { font-family: 'Bebas Neue', sans-serif; font-size: 48px; text-align: center; line-height: 1; letter-spacing: 0.03em; position: relative; z-index: 2; }
+  .card-product-name .sub { display: block; font-size: 20px; color: var(--lime); }
+  .card-glow { position: absolute; width: 160px; height: 160px; background: radial-gradient(circle, rgba(200,255,0,0.1), transparent 70%); border-radius: 50%; }
+  .card-badge { position: absolute; top: 12px; left: 12px; background: var(--lime); color: var(--black); font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; z-index: 3; }
+  .product-card-body { padding: 20px 24px 24px; border-top: 1px solid var(--border); }
+  .card-flavours { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .flavour-pill { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: #1a1a1a; border: 1px solid #2a2a2a; color: var(--muted); padding: 4px 10px; border-radius: 100px; cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+  .flavour-pill.active, .flavour-pill:hover { border-color: var(--lime); color: var(--lime); }
+  .card-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+  .card-price { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 0.03em; }
+  .card-price .currency { font-size: 16px; color: var(--muted); font-family: 'Inter', sans-serif; font-weight: 500; margin-right: 2px; }
+  .card-macro { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .card-macro strong { color: var(--lime); font-size: 15px; }
+  .add-btn { background: transparent; border: 1px solid var(--border); color: var(--white); padding: 10px 18px; border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s; white-space: nowrap; }
+  .add-btn:hover { background: var(--lime); border-color: var(--lime); color: var(--black); }
+  .loading-grid { display: flex; align-items: center; justify-content: center; height: 300px; color: var(--muted); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* WHY */
+  .why-section { padding: 100px 48px; background: var(--grey); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .why-desc { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 40px; font-weight: 300; }
+  .why-features { display: flex; flex-direction: column; gap: 16px; }
+  .why-feature { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--black); border: 1px solid var(--border); border-radius: 10px; }
+  .feature-icon { width: 36px; height: 36px; background: rgba(200,255,0,0.08); border: 1px solid rgba(200,255,0,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .feature-text { font-size: 14px; font-weight: 500; }
+  .feature-text span { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+  .why-right { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .metric-card { background: var(--black); border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px; transition: border-color 0.2s; }
+  .metric-card:hover { border-color: rgba(200,255,0,0.3); }
+  .metric-card.wide { grid-column: span 2; display: flex; align-items: center; gap: 24px; }
+  .metric-num { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: var(--lime); line-height: 1; }
+  .metric-num.sm { font-size: 40px; }
+  .metric-label { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+  /* TESTIMONIALS */
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .testi-card { background: var(--grey); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+  .testi-stars { color: var(--lime); font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+  .testi-text { font-size: 14px; color: #ccc; line-height: 1.7; font-weight: 300; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 20px; }
+  .testi-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #1a1a1a, #333); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: var(--lime); flex-shrink: 0; }
+  .testi-name { font-size: 13px; font-weight: 600; }
+  .testi-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* CTA */
+  .cta-banner { margin: 0 48px 100px; background: var(--lime); border-radius: 16px; padding: 72px 80px; display: flex; align-items: center; justify-content: space-between; gap: 40px; overflow: hidden; position: relative; }
+  .cta-banner::before { content: 'APEX'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-family: 'Bebas Neue', sans-serif; font-size: 200px; color: rgba(0,0,0,0.06); line-height: 1; pointer-events: none; }
+  .cta-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 4vw, 56px); color: var(--black); line-height: 1; letter-spacing: 0.02em; }
+  .cta-sub { font-size: 15px; color: rgba(0,0,0,0.6); margin-top: 10px; }
+  .btn-dark { background: var(--black); color: var(--lime); padding: 18px 40px; border-radius: 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: transform 0.2s; display: inline-block; }
+  .btn-dark:hover { transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.08em; }
+  .footer-logo span { color: var(--lime); }
+  .footer-links { display: flex; gap: 28px; list-style: none; }
+  .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: 12px; color: var(--muted); }
+
+  /* ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* SNIPCART OVERRIDES */
+  #snipcart { --color-accent: #C8FF00; --color-default: #080808; --color-alt: #111111; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-right { display: none; }
+    .section, .why-section { padding: 64px 24px; }
+    .products-grid, .testi-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; gap: 48px; }
+    .why-right { grid-template-columns: 1fr; }
+    .metric-card.wide { grid-column: span 1; flex-direction: column; }
+    .cta-banner { margin: 0 24px 64px; padding: 48px 32px; flex-direction: column; align-items: flex-start; }
+    footer { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">APEX<span>FUEL</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn snipcart-checkout">🛒 Cart (<span class="snipcart-items-count">0</span>)</button>
+    <a href="#products" class="nav-cta">Shop Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Malaysian Made · Lab Tested · Halal</div>
+    <h1 class="hero-title">FUEL<br>YOUR<br><span class="lime">LIMITS</span></h1>
+    <p class="hero-subtitle">Premium protein engineered for serious athletes. Cold-processed whey with 27g protein per scoop — zero compromise, zero excuses.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop Products</a>
+      <a href="#why" class="btn-ghost">See what's inside</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">27<span>g</span></div><div class="stat-label">Protein per scoop</div></div>
+      <div><div class="stat-num">&lt;1<span>g</span></div><div class="stat-label">Sugar per serving</div></div>
+      <div><div class="stat-num">5<span>k+</span></div><div class="stat-label">Athletes fuelled</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="product-visual">
+      <div class="product-glow"></div>
+      <div class="product-label-top">Premium Grade</div>
+      <div class="product-name-big">WHEY<span>ISOLATE</span></div>
+      <div class="product-macro-ring">
+        <div class="macro-num">27</div>
+        <div class="macro-label">g protein</div>
+      </div>
+      <div class="product-flavour-tag">Chocolate Fudge</div>
+      <div class="floating-badge">Halal ✓</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Halal Certified</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>27g Protein Per Scoop</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Lab Tested</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Free Shipping Above RM150</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Malaysian Made</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>No Artificial Colours</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>FPX & TnG Accepted</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Halal Certified</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>27g Protein Per Scoop</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Lab Tested</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Free Shipping Above RM150</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Malaysian Made</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>No Artificial Colours</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>FPX & TnG Accepted</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-eyebrow">Our Range</div>
+  <h2 class="section-title">THE LINEUP</h2>
+  <div class="products-grid" id="products-grid">
+    <div class="loading-grid" style="grid-column:span 3">Loading products...</div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section" id="why">
+  <div class="why-grid">
+    <div class="why-left fade-up">
+      <div class="section-eyebrow">Why Apex Fuel</div>
+      <h2 class="section-title">NO FILLERS.<br>NO EXCUSES.</h2>
+      <p class="why-desc">Most protein powders are 40% filler. We're not. Every batch is cold-processed, third-party tested, and made in Malaysia under strict manufacturing standards.</p>
+      <div class="why-features">
+        <div class="why-feature"><div class="feature-icon">🧪</div><div class="feature-text">Third-party lab tested<span>Every batch verified before it ships</span></div></div>
+        <div class="why-feature"><div class="feature-icon">☪️</div><div class="feature-text">JAKIM Halal certified<span>Certified halal for Malaysian Muslims</span></div></div>
+        <div class="why-feature"><div class="feature-icon">🇲🇾</div><div class="feature-text">Made in Malaysia<span>Local production, global quality standards</span></div></div>
+        <div class="why-feature"><div class="feature-icon">⚡</div><div class="feature-text">Fast delivery nationwide<span>2–4 days West MY · 4–7 days East MY</span></div></div>
+      </div>
+    </div>
+    <div class="why-right fade-up" style="transition-delay:0.15s">
+      <div class="metric-card wide"><div class="metric-num">5,000+</div><div><div class="metric-label">Athletes across Malaysia trust Apex Fuel for their daily nutrition</div></div></div>
+      <div class="metric-card"><div class="metric-num sm">27g</div><div class="metric-label">Protein per scoop — highest in class</div></div>
+      <div class="metric-card"><div class="metric-num sm">&lt;1g</div><div class="metric-label">Sugar per serving, no compromise</div></div>
+      <div class="metric-card"><div class="metric-num sm">4.9★</div><div class="metric-label">Average rating from verified buyers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="reviews">
+  <div class="section-eyebrow">Real Results</div>
+  <h2 class="section-title">WHAT THEY SAY</h2>
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Dah cuba banyak brand tapi Apex Fuel memang lain. Rasa sedap, tak muak, dan recovery laju. Dah 3 bulan pakai taknak tukar dah."</p>
+      <div class="testi-author"><div class="testi-avatar">AF</div><div><div class="testi-name">Ahmad Fariz</div><div class="testi-meta">Kuala Lumpur · Whey Isolate</div></div></div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.1s">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Finally a local protein that doesn't taste like chalk. The chocolate fudge flavour is genuinely good. Gained 4kg lean mass in 2 months."</p>
+      <div class="testi-author"><div class="testi-avatar">RH</div><div><div class="testi-name">Raj Haresh</div><div class="testi-meta">Penang · Mass Gainer</div></div></div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.2s">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Halal certified memang penting untuk saya. Delivery pun laju, sampai dalam 2 hari. Packaging cantik, rasa premium. Highly recommended!"</p>
+      <div class="testi-author"><div class="testi-avatar">NI</div><div><div class="testi-name">Nurul Izzati</div><div class="testi-meta">Johor Bahru · Whey Isolate</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner fade-up">
+  <div>
+    <div class="cta-title">READY TO LEVEL UP?</div>
+    <div class="cta-sub">Free shipping on orders above RM150. Delivered in 2–4 days.</div>
+  </div>
+  <a href="#products" class="btn-dark">Shop Now →</a>
+</div>
+
+<footer>
+  <div class="footer-logo">APEX<span>FUEL</span></div>
+  <ul class="footer-links">
+    <li><a href="#">Products</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Shipping</a></li>
+    <li><a href="admin/index.html">Admin</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Apex Fuel. All rights reserved.</div>
+</footer>
+
+<!-- Snipcart -->
+<div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_KEY" data-config-modal-style="side"></div>
+<script async src="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script>
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const colors = ['c0', 'c1', 'c2'];
+
+function getNameParts(name) {
+  const parts = name.trim().split(' ');
+  if (parts.length === 1) return [parts[0], ''];
+  return [parts.slice(0, -1).join(' '), parts[parts.length - 1]];
+}
+
+async function loadProducts() {
+  const grid = document.getElementById('products-grid');
+  const { data: products, error } = await db.from('products').select('*').eq('in_stock', true).order('created_at');
+
+  if (error || !products.length) {
+    grid.innerHTML = '<div class="loading-grid" style="grid-column:span 3">No products found.</div>';
+    return;
+  }
+
+  grid.innerHTML = products.map((p, i) => {
+    const [first, second] = getNameParts(p.name);
+    const flavours = p.flavours || [];
+    const badge = p.badge ? `<div class="card-badge">${p.badge}</div>` : '';
+    const flavourPills = flavours.map((f, fi) =>
+      `<span class="flavour-pill ${fi === 0 ? 'active' : ''}" onclick="selectFlavour(this, '${p.id}')">${f}</span>`
+    ).join('');
+
+    return `
+      <div class="product-card fade-up" style="transition-delay:${i * 0.1}s">
+        <div class="product-card-img ${colors[i % 3]}">
+          <div class="card-glow"></div>
+          ${badge}
+          <div class="card-product-name">${first}<span class="sub">${second}</span></div>
+        </div>
+        <div class="product-card-body">
+          <div class="card-flavours" id="flavours-${p.id}">${flavourPills}</div>
+          <div class="card-bottom">
+            <div>
+              <div class="card-price"><span class="currency">RM</span>${p.price}</div>
+              <div class="card-macro"><strong>${p.protein_per_serving}</strong> protein · ${p.weight}</div>
+            </div>
+            <button
+              class="add-btn snipcart-add-item"
+              data-item-id="${p.id}"
+              data-item-name="${p.name}"
+              data-item-price="${p.price}"
+              data-item-url="/index.html"
+              data-item-description="${p.description || ''}"
+              data-item-custom1-name="Flavour"
+              data-item-custom1-options="${flavours.join('|')}"
+              data-item-weight="${parseInt(p.weight) || 1000}"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // re-observe new cards
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+}
+
+function selectFlavour(el, productId) {
+  document.querySelectorAll(`#flavours-${productId} .flavour-pill`).forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+loadProducts();
+</script>
+</body>
+</html>

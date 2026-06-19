@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Fuel — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #080808; --white: #fff; --lime: #C8FF00;
+    --grey: #111; --surface: #161616; --border: #222;
+    --muted: #666; --red: #ef4444; --green: #22c55e;
+  }
+  body { background: var(--black); color: var(--white); font-family: 'Inter', sans-serif; font-size: 14px; min-height: 100vh; }
+
+  /* LOGIN */
+  .login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .login-box { background: var(--grey); border: 1px solid var(--border); border-radius: 16px; padding: 48px; width: 360px; }
+  .login-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; margin-bottom: 8px; }
+  .login-logo span { color: var(--lime); }
+  .login-sub { font-size: 13px; color: var(--muted); margin-bottom: 32px; }
+  .login-box label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
+  .login-box input { width: 100%; background: var(--black); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; color: var(--white); font-size: 14px; font-family: 'Inter', sans-serif; outline: none; margin-bottom: 16px; transition: border-color 0.2s; }
+  .login-box input:focus { border-color: var(--lime); }
+  .login-btn { width: 100%; background: var(--lime); color: var(--black); border: none; border-radius: 8px; padding: 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; margin-top: 8px; transition: opacity 0.2s; }
+  .login-btn:hover { opacity: 0.85; }
+  .login-error { color: var(--red); font-size: 13px; margin-top: 12px; display: none; }
+
+  /* LAYOUT */
+  .app { display: none; }
+  .sidebar { width: 220px; background: var(--grey); border-right: 1px solid var(--border); min-height: 100vh; position: fixed; top: 0; left: 0; padding: 28px 0; display: flex; flex-direction: column; }
+  .sidebar-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; padding: 0 24px 28px; border-bottom: 1px solid var(--border); }
+  .sidebar-logo span { color: var(--lime); }
+  .sidebar-nav { padding: 16px 0; flex: 1; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 11px 24px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; transition: color 0.2s, background 0.2s; border-left: 2px solid transparent; }
+  .nav-item:hover { color: var(--white); background: rgba(255,255,255,0.03); }
+  .nav-item.active { color: var(--lime); border-left-color: var(--lime); background: rgba(200,255,0,0.04); }
+  .nav-item .icon { font-size: 16px; }
+  .sidebar-footer { padding: 20px 24px; border-top: 1px solid var(--border); }
+  .logout-btn { font-size: 12px; color: var(--muted); cursor: pointer; transition: color 0.2s; background: none; border: none; }
+  .logout-btn:hover { color: var(--red); }
+  .main { margin-left: 220px; padding: 40px 48px; }
+
+  /* TOPBAR */
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+  .page-title { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 0.03em; }
+  .topbar-actions { display: flex; gap: 12px; }
+
+  /* BUTTONS */
+  .btn { padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: opacity 0.2s, transform 0.2s; letter-spacing: 0.04em; }
+  .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-lime { background: var(--lime); color: var(--black); }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--white); }
+  .btn-outline:hover { border-color: var(--lime); }
+  .btn-danger { background: var(--red); color: var(--white); }
+  .btn-sm { padding: 7px 14px; font-size: 12px; }
+
+  /* STATS */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }
+  .stat-card { background: var(--grey); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .stat-card-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+  .stat-card-num { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--lime); line-height: 1; }
+  .stat-card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* TABLE */
+  .table-wrap { background: var(--grey); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .table-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .table-header h3 { font-size: 15px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; padding: 12px 24px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
+  td { padding: 14px 24px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .badge-green { background: rgba(34,197,94,0.12); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+  .badge-red { background: rgba(239,68,68,0.12); color: var(--red); border: 1px solid rgba(239,68,68,0.2); }
+  .badge-lime { background: rgba(200,255,0,0.1); color: var(--lime); border: 1px solid rgba(200,255,0,0.2); }
+  .badge-grey { background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid var(--border); }
+  .actions { display: flex; gap: 8px; }
+  .empty-state { padding: 60px 24px; text-align: center; color: var(--muted); }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--grey); border: 1px solid var(--border); border-radius: 16px; width: 560px; max-height: 90vh; overflow-y: auto; }
+  .modal-header { padding: 24px 28px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .modal-title { font-size: 16px; font-weight: 600; }
+  .modal-close { background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; line-height: 1; transition: color 0.2s; }
+  .modal-close:hover { color: var(--white); }
+  .modal-body { padding: 28px; display: flex; flex-direction: column; gap: 20px; }
+  .modal-footer { padding: 20px 28px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 12px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 8px; }
+  .field input, .field textarea, .field select { width: 100%; background: var(--black); border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; color: var(--white); font-size: 14px; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s; }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--lime); }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .toggle-wrap { display: flex; align-items: center; gap: 12px; }
+  .toggle { width: 44px; height: 24px; background: var(--border); border-radius: 100px; position: relative; cursor: pointer; transition: background 0.2s; border: none; }
+  .toggle.on { background: var(--lime); }
+  .toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: var(--white); border-radius: 50%; transition: transform 0.2s; }
+  .toggle.on::after { transform: translateX(20px); }
+  .toggle-label { font-size: 13px; color: var(--muted); }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 32px; right: 32px; background: var(--lime); color: var(--black); padding: 14px 22px; border-radius: 10px; font-size: 13px; font-weight: 700; z-index: 9999; transform: translateY(80px); opacity: 0; transition: all 0.3s; pointer-events: none; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">APEX<span>FUEL</span></div>
+    <div class="login-sub">Admin Panel — Sign in to continue</div>
+    <label>Email</label>
+    <input type="email" id="login-email" placeholder="admin@apexfuel.com">
+    <label>Password</label>
+    <input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">Sign In</button>
+    <div class="login-error" id="login-error">Incorrect email or password.</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app">
+  <div class="sidebar">
+    <div class="sidebar-logo">APEX<span>FUEL</span></div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" onclick="showPanel('dashboard')"><span class="icon">📊</span> Dashboard</div>
+      <div class="nav-item" onclick="showPanel('products')"><span class="icon">📦</span> Products</div>
+      <div class="nav-item" onclick="showPanel('orders')"><span class="icon">🛒</span> Orders</div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="doLogout()">← Sign out</button>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="topbar">
+        <div class="page-title">Dashboard</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-card-label">Total Products</div><div class="stat-card-num" id="stat-products">—</div><div class="stat-card-sub">In store</div></div>
+        <div class="stat-card"><div class="stat-card-label">Total Orders</div><div class="stat-card-num" id="stat-orders">—</div><div class="stat-card-sub">All time</div></div>
+        <div class="stat-card"><div class="stat-card-label">Revenue</div><div class="stat-card-num" id="stat-revenue">—</div><div class="stat-card-sub">RM total</div></div>
+        <div class="stat-card"><div class="stat-card-label">In Stock</div><div class="stat-card-num" id="stat-stock">—</div><div class="stat-card-sub">Products available</div></div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-header"><h3>Recent Orders</h3></div>
+        <table>
+          <thead><tr><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="recent-orders-body"><tr><td colspan="5" class="empty-state">No orders yet</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="panel" id="panel-products">
+      <div class="topbar">
+        <div class="page-title">Products</div>
+        <div class="topbar-actions">
+          <button class="btn btn-lime" onclick="openProductModal()">+ Add Product</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Flavours</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="products-body"><tr><td colspan="6" class="empty-state">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="panel" id="panel-orders">
+      <div class="topbar">
+        <div class="page-title">Orders</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="orders-body"><tr><td colspan="6" class="empty-state">No orders yet</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Add Product</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-id">
+      <div class="field-row">
+        <div class="field"><label>Product Name *</label><input type="text" id="p-name" placeholder="e.g. Whey Isolate"></div>
+        <div class="field"><label>Subtitle</label><input type="text" id="p-subtitle" placeholder="e.g. Premium Grade"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Price (RM) *</label><input type="number" id="p-price" placeholder="189"></div>
+        <div class="field"><label>Stock Qty *</label><input type="number" id="p-stock" placeholder="50"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Weight</label><input type="text" id="p-weight" placeholder="1kg"></div>
+        <div class="field"><label>Protein per serving</label><input type="text" id="p-protein" placeholder="27g"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Sugar per serving</label><input type="text" id="p-sugar" placeholder="&lt;1g"></div>
+        <div class="field"><label>Badge</label><input type="text" id="p-badge" placeholder="e.g. Best Seller"></div>
+      </div>
+      <div class="field">
+        <label>Flavours</label>
+        <input type="text" id="p-flavours" placeholder="Chocolate, Vanilla, Strawberry">
+        <div class="hint">Separate with commas</div>
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea id="p-desc" placeholder="Product description..."></textarea>
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <div class="toggle-wrap">
+          <button class="toggle on" id="p-stock-toggle" onclick="toggleStock()"></button>
+          <span class="toggle-label" id="stock-label">In Stock</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-lime" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://vtldxudbpgjaftqxalxv.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ0bGR4dWRicGdqYWZ0cXhhbHh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4NTg2MTQsImV4cCI6MjA5NzQzNDYxNH0.bH-mE3zVl6ntV5GD9E1auTQVpp9tXSREC_VfwSveJlg';
+
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// Simple auth — hardcoded for now, replace with real credentials
+const ADMIN_EMAIL = 'admin@apexfuel.com';
+const ADMIN_PASS = 'apexfuel2026';
+
+let stockOn = true;
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'flex';
+    loadDashboard();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+
+function doLogout() {
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+}
+
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (name === 'dashboard') loadDashboard();
+  if (name === 'products') loadProducts();
+  if (name === 'orders') loadOrders();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// DASHBOARD
+async function loadDashboard() {
+  const [{ data: prods }, { data: orders }] = await Promise.all([
+    db.from('products').select('*'),
+    db.from('orders').select('*')
+  ]);
+  document.getElementById('stat-products').textContent = prods?.length || 0;
+  document.getElementById('stat-orders').textContent = orders?.length || 0;
+  const revenue = orders?.reduce((s, o) => s + (o.total || 0), 0) || 0;
+  document.getElementById('stat-revenue').textContent = 'RM' + revenue.toFixed(0);
+  document.getElementById('stat-stock').textContent = prods?.filter(p => p.in_stock).length || 0;
+
+  const tbody = document.getElementById('recent-orders-body');
+  if (!orders?.length) { tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No orders yet</td></tr>'; return; }
+  tbody.innerHTML = orders.slice(0, 5).map(o => `
+    <tr>
+      <td>${o.customer_name || '—'}</td>
+      <td>${o.items ? JSON.parse(o.items).length + ' item(s)' : '—'}</td>
+      <td>RM${o.total || '—'}</td>
+      <td><span class="badge ${o.status === 'paid' ? 'badge-green' : 'badge-grey'}">${o.status || 'pending'}</span></td>
+      <td>${new Date(o.created_at).toLocaleDateString('en-MY')}</td>
+    </tr>
+  `).join('');
+}
+
+// PRODUCTS
+async function loadProducts() {
+  const { data: products } = await db.from('products').select('*').order('created_at');
+  const tbody = document.getElementById('products-body');
+  if (!products?.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No products yet</td></tr>'; return; }
+  tbody.innerHTML = products.map(p => `
+    <tr>
+      <td><strong>${p.name}</strong><br><span style="color:var(--muted);font-size:12px">${p.subtitle || ''}</span></td>
+      <td>RM${p.price}</td>
+      <td>${p.stock_qty}</td>
+      <td style="max-width:160px;color:var(--muted);font-size:12px">${(p.flavours || []).join(', ')}</td>
+      <td><span class="badge ${p.in_stock ? 'badge-green' : 'badge-red'}">${p.in_stock ? 'In Stock' : 'Out of Stock'}</span></td>
+      <td>
+        <div class="actions">
+          <button class="btn btn-outline btn-sm" onclick='editProduct(${JSON.stringify(p)})'>Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ORDERS
+async function loadOrders() {
+  const { data: orders } = await db.from('orders').select('*').order('created_at', { ascending: false });
+  const tbody = document.getElementById('orders-body');
+  if (!orders?.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No orders yet</td></tr>'; return; }
+  tbody.innerHTML = orders.map(o => `
+    <tr>
+      <td style="font-size:11px;color:var(--muted)">${o.id.slice(0,8)}...</td>
+      <td>${o.customer_name || '—'}<br><span style="color:var(--muted);font-size:12px">${o.customer_email || ''}</span></td>
+      <td>RM${o.total || '—'}</td>
+      <td>
+        <select onchange="updateOrderStatus('${o.id}', this.value)" style="background:var(--black);border:1px solid var(--border);color:var(--white);padding:5px 8px;border-radius:6px;font-size:12px;cursor:pointer">
+          <option ${o.status==='pending'?'selected':''}>pending</option>
+          <option ${o.status==='paid'?'selected':''}>paid</option>
+          <option ${o.status==='shipped'?'selected':''}>shipped</option>
+          <option ${o.status==='delivered'?'selected':''}>delivered</option>
+        </select>
+      </td>
+      <td>${new Date(o.created_at).toLocaleDateString('en-MY')}</td>
+      <td><button class="btn btn-outline btn-sm" onclick="viewOrder('${o.id}')">View</button></td>
+    </tr>
+  `).join('');
+}
+
+async function updateOrderStatus(id, status) {
+  await db.from('orders').update({ status }).eq('id', id);
+  showToast('Order updated');
+}
+
+async function viewOrder(id) {
+  const { data: o } = await db.from('orders').select('*').eq('id', id).single();
+  if (!o) return;
+  alert(`Order: ${o.id}\nCustomer: ${o.customer_name}\nEmail: ${o.customer_email}\nPhone: ${o.customer_phone}\nAddress: ${o.shipping_address}\nTotal: RM${o.total}\nStatus: ${o.status}`);
+}
+
+// PRODUCT MODAL
+function openProductModal(p = null) {
+  document.getElementById('modal-title').textContent = p ? 'Edit Product' : 'Add Product';
+  document.getElementById('edit-id').value = p?.id || '';
+  document.getElementById('p-name').value = p?.name || '';
+  document.getElementById('p-subtitle').value = p?.subtitle || '';
+  document.getElementById('p-price').value = p?.price || '';
+  document.getElementById('p-stock').value = p?.stock_qty || '';
+  document.getElementById('p-weight').value = p?.weight || '';
+  document.getElementById('p-protein').value = p?.protein_per_serving || '';
+  document.getElementById('p-sugar').value = p?.sugar_per_serving || '';
+  document.getElementById('p-badge').value = p?.badge || '';
+  document.getElementById('p-flavours').value = (p?.flavours || []).join(', ');
+  document.getElementById('p-desc').value = p?.description || '';
+  stockOn = p ? p.in_stock : true;
+  updateToggle();
+  document.getElementById('product-modal').classList.add('open');
+}
+
+function editProduct(p) { openProductModal(p); }
+
+function closeModal() { document.getElementById('product-modal').classList.remove('open'); }
+
+function toggleStock() { stockOn = !stockOn; updateToggle(); }
+
+function updateToggle() {
+  const t = document.getElementById('p-stock-toggle');
+  const l = document.getElementById('stock-label');
+  t.className = 'toggle' + (stockOn ? ' on' : '');
+  l.textContent = stockOn ? 'In Stock' : 'Out of Stock';
+}
+
+async function saveProduct() {
+  const id = document.getElementById('edit-id').value;
+  const data = {
+    name: document.getElementById('p-name').value.trim(),
+    subtitle: document.getElementById('p-subtitle').value.trim(),
+    price: parseFloat(document.getElementById('p-price').value),
+    stock_qty: parseInt(document.getElementById('p-stock').value),
+    weight: document.getElementById('p-weight').value.trim(),
+    protein_per_serving: document.getElementById('p-protein').value.trim(),
+    sugar_per_serving: document.getElementById('p-sugar').value.trim(),
+    badge: document.getElementById('p-badge').value.trim() || null,
+    flavours: document.getElementById('p-flavours').value.split(',').map(f => f.trim()).filter(Boolean),
+    description: document.getElementById('p-desc').value.trim(),
+    in_stock: stockOn,
+  };
+
+  if (!data.name || !data.price) { showToast('Name and price are required'); return; }
+
+  if (id) {
+    await db.from('products').update(data).eq('id', id);
+    showToast('Product updated ✓');
+  } else {
+    await db.from('products').insert(data);
+    showToast('Product added ✓');
+  }
+  closeModal();
+  loadProducts();
+}
+
+async function deleteProduct(id) {
+  if (!confirm('Delete this product? This cannot be undone.')) return;
+  await db.from('products').delete().eq('id', id);
+  showToast('Product deleted');
+  loadProducts();
+}
+
+// Close modal on overlay click
+document.getElementById('product-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
